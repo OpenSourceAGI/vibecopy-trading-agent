@@ -21,7 +21,7 @@ imports keep working via this package.
 | `investing-backtest` | `backtest/` |
 | `investing-debate` | `debate-research/`, `llm/` |
 | `investing-research` | `qwksearch/`, `trending-topics/` |
-| `investing-algo` | `algo-stategies/`, `tradingview/` |
+| `investing-algo` | `algo-strategies/`, `tradingview/` |
 | `investing` | Umbrella re-exports + prediction-market graph adapters |
 
 
@@ -39,7 +39,7 @@ bundle. **Do not import `cloudflare:workers` here.**
 
 | Directory | Owns |
 | --- | --- |
-| `trading-agents/` | Agent graph: `agents/`, `tools/`, `graph/`. Has its own `README.md` and `IMPROVEMENTS.md`. |
+| `trading-agents/` | Agent graph: `agents/`, `tools/`, `graph/`. Package docs: `TRADING_AGENTS.md` and `IMPROVEMENTS.md`. |
 | `strategy-signals/` | Pure source adapters, proposal/approval/risk contracts, venue/data mappings and paper mocks. `demo.ts` stays out of barrels. |
 | `debate-research/` | Bull vs. Bear — markdown `prompts/*.md`, `memory.js`, `llms.js`, FX normalization, health check. Still plain JS. |
 | `algo-stategies/` | `algo-strategies.json` + the TradingView scraper. (The directory name is misspelled upstream; leave it.) |

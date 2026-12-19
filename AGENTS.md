@@ -55,7 +55,7 @@ Cloudflare Workers at [autoinvestment.broker](https://autoinvestment.broker).
 | --- | --- |
 | Trading agents, signals, market data, brokers | `packages/investing-*` (umbrella: `packages/investing`) |
 | Prediction markets, cross-venue arbitrage | `packages/investing-prediction-markets` |
-| Internally created (Kuest) prediction markets | `packages/prediction-market` |
+| Internally created (Kuest) prediction markets | `packages/internal-markets` |
 | Congress / earnings / CFTC data providers | `packages/fin-data-api` |
 | Crypto wallet UI, Ethereum tools, wallet MCP client | `packages/crypto-wallet` |
 | TRUSTCHAIN pooled vault contracts (MVP, not deployed) | `packages/trust-chain` |

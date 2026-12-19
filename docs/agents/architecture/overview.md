@@ -30,7 +30,7 @@ apps/ai-broker-web            Next.js on Cloudflare Workers (via vinext)
         ├─► packages/investing         agents, strategies, market data, brokers
         │       ├─ trading-agents/     the analyst graph and its tools
         │       ├─ debate-research/    Bull vs. Bear prompts, memory, LLM fan-out
-        │       ├─ algo-stategies/     entry/exit strategy definitions
+        │       ├─ algo-strategies/     entry/exit strategy definitions
         │       ├─ alpaca/             broker client (+ MCP client)
         │       ├─ leaders/            ZuluTrade + NVSTly copy-trading leaders
         │       ├─ live-data/          Dukascopy FX/price feed
