@@ -41,8 +41,8 @@ bundle. **Do not import `cloudflare:workers` here.**
 | --- | --- |
 | `trading-agents/` | Agent graph: `agents/`, `tools/`, `graph/`. Package docs: `TRADING_AGENTS.md` and `IMPROVEMENTS.md`. |
 | `strategy-signals/` | Pure source adapters, proposal/approval/risk contracts, venue/data mappings and paper mocks. `demo.ts` stays out of barrels. |
-| `debate-research/` | Bull vs. Bear — `prompts/`, `memory.js`, `llms.js`, FX normalization, health check. Still plain JS. |
-| `algo-strategies/` | `algo-strategies.json` + the TradingView scraper. |
+| `debate-research/` | Bull vs. Bear — markdown `prompts/*.md`, `memory.js`, `llms.js`, FX normalization, health check. Still plain JS. |
+| `algo-stategies/` | `algo-strategies.json` + the TradingView scraper. (The directory name is misspelled upstream; leave it.) |
 | `alpaca/` | Broker REST client and the Alpaca MCP client |
 | `leaders/` | Copy-trading scrapers in `investing-leaders`: ZuluTrade via `client-api.zulutrade.com/connector-hub/leaders`, NVSTLY via `db.nvstly.com/api/market/ranks`. Admin top-traders sync uses rankings-only (`syncNvstlyLeaders`); full order sync is `syncCopyTradingLeadersOrders`. |
 | `live-data/` | Dukascopy feed + symbol table (`investing-live-data`). Never call dukascopy-node's `getHistoricalRates`/`getRealTimeRates` directly: their config check compiles with `new Function`, which Cloudflare Workers reject. `dukascopy-client.ts` rebuilds that pipeline from the library's exported pieces, uses `wafMode: "off"` plus browser-like fetch headers (no headless Chrome WAF recovery on Workers), and returns `{ success: false }` on upstream failures so `/api/markets/global` can keep serving stale cache. |
