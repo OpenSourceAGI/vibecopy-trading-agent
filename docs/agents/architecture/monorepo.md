@@ -66,7 +66,8 @@ exception, inherited from its OpenBB port.
 | `apps/ai-broker-web` | Vitest |
 | `apps/ai-broker-native-wrapper` | Vitest (JS scripts; Rust stays in native-wrapper CI) |
 | `packages/investing` + `investing-*` | Vitest (plus `test:debate` on trading-agents) |
-| `packages/internal-markets` | Vitest |
+| `packages/prediction-market` | Vitest |
+| `packages/trust-chain` | Vitest (Hardhat compile, then in-process contract tests) |
 | `packages/crypto-wallet` | Vitest |
 | `packages/mcp-server` | Vitest |
 | `packages/ai-broker-api-client` | Vitest |
