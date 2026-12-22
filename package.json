@@ -39,9 +39,9 @@
   },
   "devDependencies": {
     "lightningcss": "^1.33.0",
-    "turbo": "^2.5.8",
+    "turbo": "^2.11.17",
     "typescript": "^5.9.3",
-    "wrangler": "^4.24.0"
+    "wrangler": "^4.176.2"
   },
   "engines": {
     "node": ">=20"
