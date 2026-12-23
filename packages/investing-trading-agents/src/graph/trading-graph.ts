@@ -35,6 +35,7 @@ import { MarketAnalyst } from '../agents/market-analyst'
 import { BullResearcher, BearResearcher, InvestmentJudge } from '../agents/researchers'
 import { Trader } from '../agents/trader'
 import { NewsAnalyst } from '../agents/news-analyst'
+import { SocialMediaAnalyst } from '../agents/social-analyst'
 
 const DEFAULT_CONFIG: TradingConfig = {
   llmProvider: 'groq',
@@ -169,8 +170,13 @@ export class TradingAgentsGraph {
       state = { ...state, ...marketUpdate }
     }
 
-    // For this initial implementation, we'll focus on market analysis
-    // Other analysts (social, news, fundamentals) can be added similarly
+    // The social analyst is opt-in: it runs only when ASSETFEED_API_KEY is set
+    const assetFeedKey = process.env.ASSETFEED_API_KEY
+    if (this.selectedAnalysts.includes('social') && instrument.type === 'equity' && assetFeedKey) {
+      if (this.debug) console.log('Running Social Media Analyst...')
+      const socialUpdate = await new SocialMediaAnalyst(assetFeedKey).analyze(state)
+      state = { ...state, ...socialUpdate }
+    }
     if (!state.sentimentReport) state.sentimentReport = 'No social media analysis performed.'
 
     if (this.selectedAnalysts.includes('news') && instrument.type !== 'event') {
