@@ -33,6 +33,7 @@ risk rules are adapted from
 ```bash
 bunx turbo run build --filter=internal-markets
 bunx turbo run test --filter=internal-markets
+bunx turbo run test:coverage --filter=internal-markets
 ```
 
 Packages are consumed from built `dist/` (or via the app's source aliases in

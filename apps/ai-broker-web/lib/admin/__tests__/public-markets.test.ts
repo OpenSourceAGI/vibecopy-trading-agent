@@ -14,18 +14,22 @@ import type { AdminDB } from '../db'
 
 const holder = vi.hoisted(() => ({ db: null as unknown }))
 
-vi.mock('investing-db', () => ({
-  db: new Proxy(
-    {},
-    {
-      get(_target, prop) {
-        const real = holder.db as Record<PropertyKey, unknown>
-        const value = real[prop]
-        return typeof value === 'function' ? (value as CallableFunction).bind(real) : value
+vi.mock('investing-db', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('investing-db')>()
+  return {
+    ...actual,
+    db: new Proxy(
+      {},
+      {
+        get(_target, prop) {
+          const real = holder.db as Record<PropertyKey, unknown>
+          const value = real[prop]
+          return typeof value === 'function' ? (value as CallableFunction).bind(real) : value
+        },
       },
-    },
-  ),
-}))
+    ),
+  }
+})
 
 import {
   getMarkets,

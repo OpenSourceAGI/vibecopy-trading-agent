@@ -27,6 +27,10 @@ Full map in the package's `README.md`.
   malformed amounts, bad recipients and self-sends.
 - `docs/` is copied verbatim from crypto-wallet-ai, so paths inside it use that
   repo's layout.
+- **Privy is mocked in the entry-point smoke test.** `src/__tests__/index.test.ts`
+  checks that `crypto-wallet/privy` exports the components; it must not load
+  `@privy-io/react-auth` itself. That SDK is a browser bundle, and under
+  `test:coverage` in CI the real import overruns Vitest's 5s timeout.
 
 ## Commands
 
