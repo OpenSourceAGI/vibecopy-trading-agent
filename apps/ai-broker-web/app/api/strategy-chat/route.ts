@@ -3,9 +3,7 @@ import { createLLM } from 'investing-trading-agents'
 import { TradingConfig } from 'investing-trading-agents'
 import {
   safeAlpacaTools,
-  alpacaMCPTools
-} from 'investing-trading-agents/tools/alpaca-mcp-tools'
-import {
+  alpacaMCPTools,
   tradingTools,
   toolsToOpenAIFunctions,
   executeTool

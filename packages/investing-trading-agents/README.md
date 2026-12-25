@@ -81,7 +81,7 @@ const result = await graph.propagate(market.title, date, {
 
 | Export / subpath | Description |
 | --- | --- |
-| Root | Graph, agents, memory, LLM client, data tools, adapters |
+| Root | Graph, agents, memory, LLM client, data tools, LangChain trading tools (`AgentExecutor`, `tradingTools`), Alpaca MCP tools, adapters |
 | `investing-trading-agents/strategy-signals-demo` | Paper demo helpers |
 | `investing-trading-agents/prediction-market-adapters` | PM research / intent review |
 
