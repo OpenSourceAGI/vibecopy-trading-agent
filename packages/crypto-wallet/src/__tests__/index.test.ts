@@ -1,5 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import * as api from '../index';
+
+// The node runner cannot host Privy's browser SDK. Loading the real package
+// during coverage pulls a large client bundle and, under the monorepo's
+// parallel CI run, exceeds Vitest's 5s timeout. This smoke check only needs
+// our wrappers to export as functions.
+vi.mock('@privy-io/react-auth', () => ({
+  PrivyProvider: ({ children }: { children?: unknown }) => children ?? null,
+  usePrivy: () => ({}),
+  useSendTransaction: () => ({ sendTransaction: async () => ({ hash: '0x' }) }),
+  useWallets: () => ({ wallets: [], ready: true }),
+}));
 
 describe('crypto-wallet entry point', () => {
   it('re-exports the documented public API', () => {

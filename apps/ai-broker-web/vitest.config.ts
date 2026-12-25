@@ -36,6 +36,10 @@ export default defineConfig({
       // The workspace packages publish from `dist/`, which only exists after a
       // build. Point their subpath exports at the TypeScript sources so route
       // tests run against the same code the app imports without a build step.
+      // `investing/stocks` is the umbrella re-export of investing-stocks. Node
+      // tests need the server entry (full ticker dataset), matching vite's
+      // server resolution — not `investing/src/stocks/index.ts`, which is gone.
+      { find: /^investing\/stocks$/, replacement: `${resolve(rootDir, '../../packages/investing-stocks/src')}/index.ts` },
       { find: /^investing\/(.*)$/, replacement: `${resolve(rootDir, '../../packages/investing/src')}/$1/index.ts` },
       { find: /^investing$/, replacement: `${resolve(rootDir, '../../packages/investing/src')}/index.ts` },
       { find: /^investing-core$/, replacement: `${resolve(rootDir, '../../packages/investing-core/src')}/index.ts` },
@@ -43,9 +47,11 @@ export default defineConfig({
       { find: /^investing-alpaca$/, replacement: `${resolve(rootDir, '../../packages/investing-alpaca/src')}/index.ts` },
       { find: /^investing-stocks$/, replacement: `${resolve(rootDir, '../../packages/investing-stocks/src')}/index.ts` },
       { find: /^investing-stocks\/(.*)$/, replacement: `${resolve(rootDir, '../../packages/investing-stocks/src')}/$1` },
+      { find: /^investing-prediction\/(.*)$/, replacement: `${resolve(rootDir, '../../packages/investing-prediction/src')}/$1` },
       { find: /^investing-prediction$/, replacement: `${resolve(rootDir, '../../packages/investing-prediction/src')}/index.ts` },
       { find: /^investing-prediction-markets$/, replacement: `${resolve(rootDir, '../../packages/investing-prediction-markets/src')}/index.ts` },
       { find: /^investing-strategy-signals$/, replacement: `${resolve(rootDir, '../../packages/investing-strategy-signals/src')}/index.ts` },
+      { find: /^investing-trading-agents\/(.*)$/, replacement: `${resolve(rootDir, '../../packages/investing-trading-agents/src')}/$1` },
       { find: /^investing-trading-agents$/, replacement: `${resolve(rootDir, '../../packages/investing-trading-agents/src')}/index.ts` },
       { find: /^investing-leaders$/, replacement: `${resolve(rootDir, '../../packages/investing-leaders/src')}/index.ts` },
       { find: /^investing-live-data$/, replacement: `${resolve(rootDir, '../../packages/investing-live-data/src')}/index.ts` },
