@@ -90,7 +90,9 @@ const result = await graph.propagate(market.title, date, {
 
 Set `ASSETFEED_API_KEY` to let the `social` analyst fill the social media sentiment report for equity tickers with daily mention counts and a sentiment index from the [AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=ai-broker-investing-agent). The bull and bear researchers read that report. Without the key the graph behaves as before.
 
-- Each run makes two requests for the last 7 days (`get_chart_data`, class `stock`) and keeps only the days before the trade date.
+- Each run makes two requests (`get_chart_data`, class `stock`) and keeps only the days before the trade date.
+- The history is 7 days by default. `ASSETFEED_DAYS` can be set to 3, 7, 14, 30, 90, 180 or 365, if your key includes it.
+- A rejected key, a history the key does not include and a key with no requests left are each named in the report.
 - The newest days can be missing because the data is delayed, so the report names the latest day it received.
 - A day without a sentiment value is shown as `no value` and is left out of the average.
 - A failed request does not force HOLD. It is recorded in `dataFailures` as not required.

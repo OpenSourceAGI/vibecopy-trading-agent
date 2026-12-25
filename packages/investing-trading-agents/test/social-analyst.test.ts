@@ -101,6 +101,33 @@ describe('SocialMediaAnalyst', () => {
     expect(dataFailures).toEqual([expect.objectContaining({ analyst: 'social', required: false })])
   })
 
+  it('asks for the history set in ASSETFEED_DAYS and ignores a value the API does not take', async () => {
+    vi.stubEnv('ASSETFEED_DAYS', '30')
+    await getSocialData('AAPL', TRADE_DATE, 'test-key')
+    vi.stubEnv('ASSETFEED_DAYS', '45')
+    await getSocialData('AAPL', TRADE_DATE, 'test-key')
+
+    const asked = fetchMock.mock.calls.map(([url]) => new URL(String(url)).searchParams.get('days'))
+    expect(asked).toEqual(['30', '30', '7', '7'])
+  })
+
+  it.each([
+    [401, 'invalid_api_key', 'Invalid or revoked API key.', 'did not accept the key, check ASSETFEED_API_KEY'],
+    [403, 'tier_restricted', 'Your plan includes up to 7 days.', 'does not include that many days, set ASSETFEED_DAYS'],
+    [429, 'credits_exhausted', 'All credits are used.', 'has no requests left for now']
+  ])('tells the user what to do after HTTP %i', async (status, code, message, expected) => {
+    fetchMock.mockImplementationOnce(async () => reply({ success: false, error: { code, message } }, status))
+    fetchMock.mockImplementationOnce(async () => reply({ success: false, error: { code, message } }, status))
+
+    const { sentimentReport, dataFailures } = await new SocialMediaAnalyst('test-key').analyze(state)
+
+    expect(sentimentReport).toContain('SOCIAL DATA UNAVAILABLE for AAPL')
+    expect(sentimentReport).toContain(expected)
+    expect(sentimentReport).not.toContain(message)
+    expect(sentimentReport?.match(/HTTP/g)).toHaveLength(1)
+    expect(dataFailures).toHaveLength(1)
+  })
+
   it('says so when no day precedes the trade date', async () => {
     const { sentimentReport } = await new SocialMediaAnalyst('test-key').analyze({
       ...state,
